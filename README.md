@@ -1,6 +1,8 @@
 # Claude
 
-The Claude theme for the TurboRenault Discourse forum. It is a layer of styling in `common/common.scss` that sits on top of the forum's own components, mainly VisualEffects. and SidebarEffect., so it needs those attached to look right.
+The Claude theme for the TurboRenault Discourse forum. It is a layer of styling that sits on top of the forum's own components, mainly VisualEffects. and SidebarEffect., so it needs those attached to look right.
+
+All the styling is in `stylesheets/claude.scss`. The desktop and mobile files both just import it. It must not move to `common/common.scss`: Discourse loads a Git theme's common styles before those of components made by hand on the forum, so VisualEffects. would override it.
 
 Two add-ons go with it, each in its own repo:
 
