@@ -1,0 +1,328 @@
+/* =====================================================================
+   Claude theme for TurboRenault
+   A refinement layer that sits on top of VisualEffects. and the other
+   components. It never edits them: remove this theme and nothing changes.
+   ===================================================================== */
+
+/* 1. Tokens ----------------------------------------------------------- */
+:root {
+  --cl-radius: 12px;
+  --cl-radius-sm: 8px;
+  --cl-panel: color-mix(in srgb, var(--secondary) 97%, transparent);
+  --tr-timeline-gutter: 132px;
+  --cl-line: color-mix(in srgb, var(--primary) 12%, transparent);
+  --cl-line-soft: color-mix(in srgb, var(--primary) 8%, transparent);
+  --cl-hover: color-mix(in srgb, var(--primary) 7%, transparent);
+  --cl-muted: color-mix(in srgb, var(--primary) 66%, var(--secondary));
+  --cl-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  --cl-accent: color-mix(in srgb, var(--tertiary) 80%, #000);
+  --cl-accent-hover: color-mix(in srgb, var(--tertiary) 68%, #000);
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --heading-font-family: "Barlow Condensed", "Inter", sans-serif;
+}
+
+/* 2. Backdrop: every page gets one, category photos still win --------- */
+body {
+  background-image: url("https://resource.turborenault.co.uk/catbacks/r26r.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--secondary);
+}
+body.admin-interface { background-image: none; }
+@media (min-width: 851px) {
+  body { background-attachment: fixed; }
+}
+/* the tint in VisualEffects. never showed: core makes this pseudo display:table */
+html body::before {
+  display: block;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.18) 420px, rgba(0, 0, 0, 0.18) 100%);
+}
+html body.admin-interface::before { background: none; }
+
+/* 3. Header ----------------------------------------------------------- */
+html .d-header { background: var(--header_background) !important; border-bottom: 0; }
+
+html .welcome-banner .welcome-banner__title {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 2px 18px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* dropdown menus sit below the stripe instead of over it */
+@media (min-width: 851px) {
+  html .d-header .menu-panel.user-menu,
+  html .d-header .menu-panel.drop-down { margin-top: 12px; }
+}
+html .menu-panel { border-radius: var(--cl-radius); border-color: var(--cl-line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+html .menu-panel.user-menu { overflow: hidden; }
+
+/* 4. Buttons, pills and form controls --------------------------------- */
+html .btn-primary:not(.btn-flat):not(.btn-transparent) {
+  background: var(--cl-accent) !important;
+  border-color: var(--cl-accent) !important;
+  color: #fff !important;
+}
+html .btn-primary:not(.btn-flat):not(.btn-transparent) .d-icon,
+html .btn-primary:not(.btn-flat):not(.btn-transparent) .d-button-label { color: #fff !important; }
+html .btn-primary:not(.btn-flat):not(.btn-transparent):not([disabled]):hover {
+  background: var(--cl-accent-hover) !important;
+  border-color: var(--cl-accent-hover) !important;
+}
+html .nav-pills > li.active > a,
+html .nav-pills > li > a.active {
+  background: var(--cl-accent) !important;
+  border-color: var(--cl-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html .nav-pills > li.active > a *,
+html .nav-pills > li > a.active * {
+  color: #fff !important;
+  fill: currentcolor !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html .btn:not(.btn-flat):not(.btn-transparent):not(.btn-link):not(.sidebar-section-header) { border-radius: var(--cl-radius-sm); }
+html .select-kit .select-kit-header,
+html input[type="text"], html input[type="search"], html input[type="password"],
+html input[type="email"], html input[type="number"], html input[type="url"],
+html textarea { border-radius: var(--cl-radius-sm); }
+html :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+
+/* 5. Sidebar ---------------------------------------------------------- */
+html .sidebar-wrapper {
+  background: color-mix(in srgb, var(--secondary) 82%, transparent) !important;
+  border: 1px solid var(--cl-line) !important;
+  box-shadow: var(--cl-shadow);
+}
+html .sidebar-section-header-wrapper .sidebar-section-header-text { letter-spacing: 0.03em; }
+html .sidebar-section-header-global-indicator { display: none !important; }
+
+/* 6. Topic lists ------------------------------------------------------ */
+html .list-controls { box-shadow: var(--cl-shadow) !important; }
+@media (min-width: 851px) {
+  html .list-container {
+    background: var(--cl-panel) !important;
+    border-color: var(--cl-line);
+    box-shadow: var(--cl-shadow);
+    padding: 20px 24px;
+  }
+  html .list-container #list-area,
+  html .list-container .topic-list-container {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 1200px) {
+  html .list-container { padding-right: 344px !important; }
+  html .list-container .tc-right-sidebar {
+    top: 20px;
+    right: 24px;
+    width: 292px;
+    padding: 0 0 0 24px !important;
+    background: none !important;
+    border: 0 !important;
+    border-left: 1px solid var(--cl-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  html body.navigation-categories .list-container,
+  html body.categories-list .list-container,
+  html .list-container:has(.category-boxes) { padding-right: 24px !important; }
+}
+html .topic-list th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cl-muted);
+}
+html .topic-list th button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+html .topic-list td.num { font-variant-numeric: tabular-nums; }
+html .topic-list .main-link a.title { line-height: 1.3; overflow-wrap: anywhere; }
+@media (min-width: 851px) {
+  html .topic-list .main-link a.title { font-size: 1.125rem; }
+  html .topic-list tbody tr.topic-list-item td { border-bottom: 1px solid var(--cl-line-soft) !important; }
+  html .topic-list tbody tr.topic-list-item:last-child td { border-bottom: 0 !important; }
+  html .topic-list tbody tr.topic-list-item:hover td { background: var(--cl-hover) !important; }
+}
+
+/* laptop and tablet widths: the hidden right sidebar still reserved a quarter of the panel */
+@media (min-width: 851px) and (max-width: 1199px) {
+  html .list-container #list-area { width: 100% !important; float: none; }
+}
+
+/* 7. Right sidebar blocks --------------------------------------------- */
+html .tc-right-sidebar > * + * { border-top-color: var(--cl-line) !important; }
+html .tc-right-sidebar .rs-component h3 { border-bottom: 0 !important; padding-bottom: 0 !important; margin-bottom: 10px !important; }
+html .tc-right-sidebar :is(.recent-replies--reply, .top-topics__topic, .tag-topics__topic) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom-color: var(--cl-line-soft);
+}
+html .tc-right-sidebar .recent-replies--col:nth-child(2) { flex: 1 1 auto; min-width: 0; max-width: none; margin: 0 10px; overflow-wrap: anywhere; }
+html .tc-right-sidebar .recent-replies--date { white-space: nowrap; font-size: 0.75rem; }
+
+/* 8. Category boxes --------------------------------------------------- */
+html .category-boxes .category-box h3,
+html .category-boxes .category-box h3 .badge-category__name { font-family: var(--tr-display-font) !important; font-size: 1.5rem !important; line-height: 1.2; letter-spacing: 0.01em; }
+html .category-boxes .category-box .badge-category__name { white-space: normal; overflow: visible; text-overflow: clip; max-width: none; }
+html .category-boxes .category-box .subcategories .subcategory { max-width: 100%; }
+html .category-boxes .category-box .subcategories .subcategory,
+html .category-boxes .category-box .subcategories .subcategory *,
+html .category-boxes .category-box .subcategories .subcategory .badge-category__name,
+html .category-boxes .category-box .subcategories .subcategory a.badge-wrapper { font-size: 1.0625rem !important; line-height: 1.35; }
+html .category-boxes .category-box .subcategories .subcategory:hover .badge-category__name { text-decoration: underline; text-underline-offset: 3px; }
+html .category-boxes .category-box .category-box-inner { padding: 18px !important; }
+html .category-boxes .category-box .subcategories { margin-top: 14px !important; padding-top: 14px !important; border-top-color: var(--cl-line) !important; }
+
+/* 9. Topics and private messages share one look ----------------------- */
+html body[class*="archetype-"] #topic-title,
+html body[class*="archetype-"] .topic-post {
+  background: color-mix(in srgb, var(--secondary) 97%, transparent);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius);
+  box-shadow: var(--cl-shadow);
+  box-sizing: border-box;
+}
+html body[class*="archetype-"] #topic-title { padding: 16px 20px; margin-bottom: 12px !important; }
+html body[class*="archetype-"] .topic-post { padding: 16px 20px; margin-bottom: 12px !important; }
+html body[class*="archetype-"] #topic-title h1 { font-family: var(--tr-display-font); font-weight: 700; margin-bottom: 0; }
+html body[class*="archetype-"] .topic-post .topic-avatar { padding: 0 16px 0 0 !important; margin-right: 4px !important; }
+html body[class*="archetype-"] .topic-post .topic-body { padding: 0 !important; }
+html body[class*="archetype-"] .topic-post .topic-meta-data { padding: 4px 12px 12px !important; margin: 0 0 4px !important; border-top: 0 !important; border-bottom: 1px solid var(--cl-line-soft) !important; }
+html body[class*="archetype-"] .topic-post .cooked img:not(.emoji):not(.avatar):not(.site-icon) { border-radius: 6px; }
+html body[class*="archetype-"] .topic-post aside.quote { overflow: hidden; border-radius: var(--cl-radius-sm); }
+html body[class*="archetype-"] .topic-post aside.quote .title { background: var(--cl-hover); border-left: 3px solid var(--tertiary); padding: 8px 12px; }
+html body[class*="archetype-"] .topic-post aside.quote blockquote { background: var(--cl-hover); border-left: 3px solid var(--tertiary); padding: 8px 12px 12px; margin: 0; }
+html body[class*="archetype-"] .topic-post .post-notice { border-radius: var(--cl-radius-sm); margin-bottom: 14px; }
+
+/* private messages: drop the stock boxes inside each post */
+html body.archetype-private_message .topic-post :is(.topic-body, .post__regular, .post__contents) { background: none !important; border: 0 !important; box-shadow: none !important; }
+html body.archetype-private_message .topic-post .topic-meta-data { background: none !important; }
+html body.archetype-private_message .topic-post .topic-map { background: none !important; border: 0 !important; border-top: 1px solid var(--cl-line-soft) !important; margin: 12px 0 0; padding: 12px 0 0; }
+html body.archetype-private_message .topic-post.current-user-post { background: color-mix(in srgb, var(--tertiary) 7%, var(--secondary)); border-color: color-mix(in srgb, var(--tertiary) 28%, transparent); }
+
+/* footer cards */
+html body #topic-footer-buttons,
+html body .topic-map.--bottom,
+html body .more-topics__container { border-radius: var(--cl-radius) !important; border-color: var(--cl-line) !important; padding: 16px 20px !important; margin-top: 12px !important; }
+html body .more-topics__container:not(:has(*)) { display: none !important; }
+html .more-topics__container h3 { font-family: var(--tr-display-font); }
+@media (min-width: 925px) {
+  html .container.posts:has(.timeline-container.timeline-docked, .timeline-container .topic-timeline) { grid-template-columns: minmax(0, 1fr) 132px !important; }
+  html body #topic-footer-buttons,
+  html body .more-topics__container { width: calc(100% - 132px) !important; max-width: none !important; margin-right: 0 !important; }
+  html body .container.posts .topic-map.--bottom { width: 100% !important; max-width: none !important; margin-right: 0 !important; }
+  html .topic-timeline { height: auto !important; border: 1px solid var(--cl-line); border-radius: var(--cl-radius); padding: 11px 9px !important; box-shadow: var(--cl-shadow); }
+  html .topic-timeline .timeline-footer-controls { position: static !important; margin-top: 14px !important; }
+}
+
+/* 10. Panels for the pages that had no styling ------------------------ */
+html body:not(.admin-interface) #main-outlet > :is(section, div):not(#main-container):not(.welcome-banner):not(.list-controls):not(.list-container):not(.regular):not(.private_message):not(#user-card):not(#group-card):not(.full-page-chat):has(*) {
+  background: var(--cl-panel) !important;
+  border: 1px solid var(--cl-line) !important;
+  border-radius: var(--cl-radius) !important;
+  box-shadow: var(--cl-shadow);
+  box-sizing: border-box;
+  padding: 24px !important;
+  margin-bottom: 24px;
+}
+
+/* search, events, leaderboard */
+html .search-container :is(.search-info, .search-filters, .search-advanced) { background: transparent !important; }
+html .search-container .search-info { border-bottom: 1px solid var(--cl-line); }
+html .fc .fc-button-primary.fc-button-active,
+html .fc .fc-button-primary:not(:disabled).fc-button-active { background: var(--cl-accent) !important; border-color: var(--cl-accent) !important; color: #fff !important; }
+html .fc .fc-toolbar-title { font-family: var(--tr-display-font); font-size: 1.375rem !important; font-weight: 700; }
+html .leaderboard .ranking .user.-self { background: var(--cl-accent); color: #fff; }
+html .leaderboard .ranking .user.-self * { color: #fff; }
+
+/* car registry */
+html #main-outlet > .car-registry-container { margin-top: 0 !important; }
+html .car-registry-table .member-col a { display: inline-flex; align-items: center; gap: 8px; }
+html .car-registry-table .member-col img { border-radius: 50%; flex: none; margin: 0; }
+html .car-registry-table tbody tr:hover td { background: var(--cl-hover); }
+
+/* user pages */
+html .user-main :is(.collapsed-info, .details, .about, .user-content),
+html .user-main .topic-list tr.topic-list-item,
+html .user-main .user-stream-item,
+html .user-main .user-notifications-list li.notification.read,
+html .more-topics__container .topic-list tr.topic-list-item { background: transparent !important; }
+html .user-main .primary-textual :is(.user-profile-names__primary, .username, h1, h2) { font-family: var(--tr-display-font); font-weight: 700; letter-spacing: 0.01em; }
+html .user-main .top-section h3,
+html .user-main .stats-title { font-family: var(--tr-display-font); font-size: 1.125rem; letter-spacing: 0.02em; padding-bottom: 8px; border-bottom: 1px solid var(--cl-line); }
+html .user-navigation .nav-pills > li { flex: 0 0 auto !important; }
+html .user-navigation-primary { margin-bottom: 10px; }
+html .user-navigation-secondary { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--cl-line); gap: 8px; align-items: center; }
+
+@media (max-width: 850px) {
+  html body:not(.admin-interface) #main-outlet > :is(section, div):not(#main-container):not(.welcome-banner):not(.list-controls):not(.list-container):not(.regular):not(.private_message):not(#user-card):not(#group-card):not(.full-page-chat):has(*) { padding: 14px 12px !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
+}
+
+/* 11. Phones and small tablets ---------------------------------------- */
+@media (max-width: 850px) {
+  /* pin the page photo to the screen; iOS ignores background-attachment */
+  html body:not(.admin-interface)::before {
+    background: inherit;
+    background-size: cover;
+    box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.25);
+  }
+
+  /* keep the logo readable next to the icon row */
+  html .d-header .d-header-icons > li > :is(a, button),
+  html .d-header .d-header-icons > li .btn { padding-left: 1px !important; padding-right: 1px !important; width: 2.125rem; min-width: 0; }
+  html .d-header .d-header-icons > li { width: auto; }
+  html .d-header .title { min-width: 72px; }
+
+  /* lists */
+  html #list-area,
+  html .topic-list-container { background: var(--cl-panel) !important; padding: 8px 8px 14px !important; }
+  html .list-controls .navigation-controls .btn:not(#create-topic) .d-button-label { display: none; }
+  html .list-controls .navigation-controls .btn .d-icon { margin: 0 !important; }
+  html .category-list { width: 100%; table-layout: fixed; }
+
+  /* topics and messages: one gutter, full width */
+  html .container.posts { grid-template-columns: minmax(0, 1fr) 0 !important; }
+  html .container.posts .topic-navigation { margin: 0 !important; }
+  html .container.posts > .row { width: 100% !important; max-width: none !important; }
+  html .more-topics__container .topic-item-stats > :first-child { flex: 1 1 0; min-width: 0; overflow: hidden; }
+  html .more-topics__container .topic-item-stats .activity { flex: none; width: auto !important; padding-left: 8px !important; }
+  html .user-main .top-categories-section { max-width: 100%; overflow-x: auto; }
+  html body[class*="archetype-"] #topic-title {
+    width: calc(100% - 24px) !important;
+    margin: 12px auto !important;
+    padding: 14px 16px !important;
+    background: var(--cl-panel) !important;
+    border: 1px solid var(--cl-line) !important;
+    border-radius: var(--cl-radius) !important;
+  }
+  html body[class*="archetype-"] .topic-post { width: calc(100% - 24px) !important; margin: 0 auto 12px !important; padding: 14px !important; }
+  html body[class*="archetype-"] .topic-post .cooked { padding-left: 0; padding-right: 0; }
+  html body[class*="archetype-"] .topic-post .topic-meta-data { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #topic-footer-buttons,
+  html body .more-topics__container { width: calc(100% - 24px) !important; margin: 12px auto 0 !important; padding: 14px !important; }
+  html body .more-topics__container .more-topics__list,
+  html body .more-topics__container .more-topics__lists,
+  html body .more-topics__container .more-topics,
+  html body .more-topics__container .suggested-topics,
+  html body .more-topics__container #suggested-topics { width: 100% !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+}
+
+/* 12. Composer --------------------------------------------------------- */
+@media (min-width: 851px) {
+  html #reply-control.open:not(.fullscreen) { border-radius: var(--cl-radius) var(--cl-radius) 0 0; }
+}
+html #reply-control.draft,
+html #reply-control.saving { background: var(--cl-accent); color: #fff; }

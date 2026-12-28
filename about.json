@@ -1,0 +1,8 @@
+{
+  "name": "Claude",
+  "component": false,
+  "authors": "Andy",
+  "about_url": "https://github.com/toejam34/discourse-claude-theme",
+  "license_url": null,
+  "theme_version": "1.0.0"
+}
